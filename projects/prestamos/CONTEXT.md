@@ -1,6 +1,6 @@
 # Prestamos: project context
 
-Last updated: 2026-11-16
+Last updated: 2026-11-29
 
 ## Goal
 
@@ -29,6 +29,13 @@ Allan lends money in Colombia (COP) and used Google Sheets to track it. The app 
 
 Quotes calculator, borrowers (with search), loans with schedules, payments (single, import, payoff, interest only, reschedule, void), overdue and upcoming views, in-app notifications and WhatsApp reminders, reports page, dashboard (shortcuts, who is late, upcoming collections, this month), loan statement ("Estado de cuenta") that can be sent by WhatsApp or copied, actions column with icon buttons and tooltips, searchable person dropdown, public sign-up with email confirmation and password reset.
 
+## Late interest (mora)
+
+- Per overdue installment: `base × monthlyRate × daysLate / 30`, rounded to whole pesos, no grace days. The owner can choose the base on the loan page: the unpaid installment (capital plus interest) or capital only.
+- Computed on the fly by the backend (`lateInterestOnBalance`, `lateInterestOnCapital`, per installment and total in `GET /loans/{id}`). Never stored.
+- The loan page shows it in a box ("Interés por mora"), net of extra interest already collected, and can record the charge through the existing extra interest payment.
+- Known limit: paying an installment stops its late interest from showing. Collect it first or note it down. Possible follow-up: keep unpaid mora after the installment is paid. Not on the statement or dashboard yet.
+
 ## Decisions and why
 
 - 2026-11-04: Hexagonal backend, separate React frontend. Reason: business rules stay testable and the UI can change freely.
@@ -38,6 +45,8 @@ Quotes calculator, borrowers (with search), loans with schedules, payments (sing
 - 2026-11: GitHub Actions CI only. No scheduled database backups (owner's choice).
 - 2026-11: Filter inputs are debounced 300 ms; each search is one small paged query. This was reasoned, not measured.
 - 2026-11: Icon-only actions need tooltips that also show on focus (phones have no hover).
+- 2026-11-22: Backend Docker build keeps a Gradle cache (`--mount=type=cache`), so a rebuild after a code change takes about 6 s instead of 2 min. The first build still takes about 2 min.
+- 2026-11-23: Late interest added (see section above). Owner chose: both calculation bases, record as extra interest, no grace days, loan page only.
 - 2026-11-16: Added `.gitattributes` and a Windows section in `running.md` (bash scripts need Git Bash or WSL). Not tested on real Windows yet.
 
 ## Status
@@ -46,10 +55,11 @@ Working locally and pushed. CI runs on both repos. The six-item batch of 2026-11
 
 ## Next steps
 
-1. Run it once on Windows and fix what breaks.
-2. Decide hosting so it works from the iPhone away from home (see the cost discussion: a small VPS or similar, about one to two million COP a year). Change the admin password and JWT secret first.
-3. Optional: CI end to end job (needs a token to read the private backend repo).
-4. Start the next apps (finanzas, barberia) from `templates/new-app-checklist.md`.
+1. Optional: keep late interest after an installment is paid; show it on the statement and the dashboard.
+2. Run it once on Windows and fix what breaks.
+3. Decide hosting so it works from the iPhone away from home (see the cost discussion: a small VPS or similar, about one to two million COP a year). Change the admin password and JWT secret first.
+4. Optional: CI end to end job (needs a token to read the private backend repo).
+5. Start the next apps (finanzas, barberia) from `templates/new-app-checklist.md`.
 
 ## Key requests from the owner (summary, oldest first)
 
@@ -60,3 +70,5 @@ Working locally and pushed. CI runs on both repos. The six-item batch of 2026-11
 - 2026-11-14 batch: icon actions column; loan statement to send to borrowers (start date and amount lent on top, then payments with date, installment number, value); default order; searchable dropdown like select2; redesign the dashboard with shortcuts and useful numbers.
 - 2026-11-14: statement was blank for a finished loan: cause was a stale backend, fixed by rebuilding.
 - 2026-11-16: push everything, check Windows, and create this playbook so any AI on another computer can pick up the context.
+- 2026-11-22: why is the local deploy so slow, and can it be quick? (cause: no build cache; fixed)
+- 2026-11-23: people pay late, so show how much late interest they owe from the days of delay, based on capital and the monthly rate divided by 30; record it as a payment; show it on the loan page.
