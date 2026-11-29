@@ -57,7 +57,7 @@ Working locally and pushed. CI runs on both repos. The six-item batch of 2026-11
 
 1. Optional: keep late interest after an installment is paid; show it on the statement and the dashboard.
 2. Run it once on Windows and fix what breaks.
-3. Decide hosting so it works from the iPhone away from home (see the cost discussion: a small VPS or similar, about one to two million COP a year). Change the admin password and JWT secret first.
+3. Decide hosting so it works from the iPhone away from home (see the cost discussion: one small VPS plus a Cloudflare domain, about US$80 to 155 a year, roughly COP 320,000 to 620,000, prices checked 2026-11-17: Hostinger KVM, Hetzner or Lightsail). Change the admin password and JWT secret first.
 4. Optional: CI end to end job (needs a token to read the private backend repo).
 5. Start the next apps (finanzas, barberia) from `templates/new-app-checklist.md`.
 
