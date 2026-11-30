@@ -36,8 +36,9 @@ Not created yet.
 
 ## Status
 - Design approved 2026-11-29.
-- Phase 1 plan written.
-- No code yet.
+- Phase 1 plan written, then amended with 23 preflight fixes (2026-11-30).
+- Tasks 1–7 of 31 done and reviewed (2026-11-30): backend and web skeletons, business/domain tables, phone numbers, six templates, owner/admin login with TOTP, BFF and login screens. Repos `impulsa360-api` and `impulsa360-web` in `Documents/Proyectos`, commits local only (not pushed).
+- Paused after Task 7 so the owner can test. Resume at Task 8. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
 
 ## Next steps
 1. Phase 0 business tasks:
