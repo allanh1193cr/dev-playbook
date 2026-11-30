@@ -1,0 +1,55 @@
+# Impulsa360: project context
+
+Last updated: 2026-11-29
+
+## Goal
+A service for local businesses of any type (barbershops first, then salons, nail studios, spas, clinics and vets). Each business gets:
+- a website on its own domain
+- a Google Business Profile with reviews
+- web and WhatsApp booking
+- an owner panel with calendar and metrics
+
+We sell it with a setup fee plus a monthly plan. Starting in Manizales, Colombia; Spanish first, English later.
+
+## Repos and how to run
+Not created yet.
+- Planned repos: `impulsa360-api` (Spring Boot) and `impulsa360-web` (Next.js), next to prestamos in `Documents/Proyectos`.
+- Run everything with `npm run start:all` in the web repo.
+- Local URLs:
+  - public sites: `<slug>.localhost:3000`
+  - owner panel: `panel.localhost:3000`
+  - super-admin: `admin.localhost:3000`
+
+## Business rules that matter
+- One shared database for all businesses, with `business_id` on every row. No industry-specific tables: wording comes from per-business labels, and starting content comes from template files.
+- Services, categories and staff are archived, never deleted. Each booking keeps the price and names it had when it was made.
+- Clients pay at the business. We never take payments for them.
+- Only the owner logs in (two-step login required). The panel lives at `panel.impulsa360.co`, never on the business's domain.
+- Details: `2026-11-29-design.md`. Build plan: `2026-11-29-phase1-plan.md`.
+
+## Decisions and why
+- 2026-11-29: Next.js for the web, so public sites are server-rendered for Google and WhatsApp previews. The admin stays React.
+- 2026-11-29: GitHub Actions, not Jenkins. It's free and there's no server to maintain.
+- 2026-11-29: name Impulsa360. Main domain `impulsa360.co`, plus `impulsa360.com.co`. `impulsa360.com` belongs to someone else.
+- 2026-11-29: Phase 1 sends all WhatsApp messages from our own platform number. Each business connects its own number in Phase 2.
+- 2026-11-29: the business owns its domain, its Google profile and its WhatsApp number. If it leaves, it takes them for free.
+
+## Status
+- Design approved 2026-11-29.
+- Phase 1 plan written.
+- No code yet.
+
+## Next steps
+1. Phase 0 business tasks:
+   - buy `impulsa360.co` and `impulsa360.com.co`
+   - check the Instagram handle and the SIC trademark
+   - create the company
+   - start Meta Business verification
+2. Execute the Phase 1 plan, starting with Task 1.
+
+## Key requests from the owner (in the owner's words)
+- "Everything should be done with just few clicks."
+- "I want a service app for GENERAL PURPOSE … tables will not be created thinking only in barbers."
+- "Companies will be the owners of their content … if they remove a service we need to preserve this in the db because of the stats."
+- "Only the owner will be able to see everything."
+- "We should be very cautelous with the security."
