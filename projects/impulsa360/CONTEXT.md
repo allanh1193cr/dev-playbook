@@ -37,8 +37,8 @@ Not created yet.
 ## Status
 - Design approved 2026-11-29.
 - Phase 1 plan written, then amended with 23 preflight fixes (2026-11-30).
-- Tasks 1–7 of 31 done and reviewed (2026-11-30): backend and web skeletons, business/domain tables, phone numbers, six templates, owner/admin login with TOTP, BFF and login screens. Repos `impulsa360-api` and `impulsa360-web` in `Documents/Proyectos`, commits local only (not pushed).
-- Paused after Task 7 so the owner can test. Resume at Task 8. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
+- Tasks 1–11 of 31 done and reviewed (2026-11-30): skeletons, business/domain tables, phone numbers, six templates, owner/admin login with TOTP, BFF and login screens, catalog (categories, services, staff), create business from template, working hours/time off/booking rules, free-slot calculation (backend only after Task 7). Repos `impulsa360-api` and `impulsa360-web` in `Documents/Proyectos`, commits local only (not pushed).
+- Paused after Task 11 so the owner can test. Resume at Task 12 (bookings). JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
 
 ## Next steps
 1. Phase 0 business tasks:
@@ -46,7 +46,7 @@ Not created yet.
    - check the Instagram handle and the SIC trademark
    - create the company
    - start Meta Business verification
-2. Execute the Phase 1 plan, starting with Task 1.
+2. Continue the Phase 1 plan at Task 12.
 
 ## Key requests from the owner (in the owner's words)
 - "Everything should be done with just few clicks."
