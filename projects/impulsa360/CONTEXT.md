@@ -1,6 +1,6 @@
 # Impulsa360: project context
 
-Last updated: 2026-11-29
+Last updated: 2026-12-01
 
 ## Goal
 A service for local businesses of any type (barbershops first, then salons, nail studios, spas, clinics and vets). Each business gets:
@@ -38,7 +38,9 @@ Not created yet.
 - Design approved 2026-11-29.
 - Phase 1 plan written, then amended with 23 preflight fixes (2026-11-30).
 - Tasks 1–11 of 31 done and reviewed (2026-11-30): skeletons, business/domain tables, phone numbers, six templates, owner/admin login with TOTP, BFF and login screens, catalog (categories, services, staff), create business from template, working hours/time off/booking rules, free-slot calculation (backend only after Task 7). Repos `impulsa360-api` and `impulsa360-web` in `Documents/Proyectos`, commits local only (not pushed).
-- Paused after Task 11 so the owner can test. Resume at Task 12 (bookings). JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
+- Tasks 12–17 done and reviewed (2026-12-01): bookings with double-booking protection, move/cancel/attended/no-show, owner booking and client API (with a test that every owner endpoint refuses another business's data), public business website (SEO, Google structured data, privacy page), WhatsApp phone-code verification with send limits, public booking API and signed client links. API 287 tests, web 82 tests.
+- Before go-live: a trusted client IP from the hosting edge so the API can limit per IP (phone codes and public pages); check the WhatsApp code template against Meta's real one.
+- Paused after Task 17 so the owner can test. Resume at Task 18 (web booking flow). JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
 
 ## Next steps
 1. Phase 0 business tasks:
@@ -46,7 +48,7 @@ Not created yet.
    - check the Instagram handle and the SIC trademark
    - create the company
    - start Meta Business verification
-2. Continue the Phase 1 plan at Task 12.
+2. Continue the Phase 1 plan at Task 18.
 
 ## Key requests from the owner (in the owner's words)
 - "Everything should be done with just few clicks."
