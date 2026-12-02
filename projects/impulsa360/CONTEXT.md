@@ -25,7 +25,7 @@ Not created yet.
 - Services, categories and staff are archived, never deleted. Each booking keeps the price and names it had when it was made.
 - Clients pay at the business. We never take payments for them.
 - Only the owner logs in (two-step login required). The panel lives at `panel.impulsa360.co`, never on the business's domain.
-- Details: `2026-11-29-design.md`. Build plan: `2026-11-29-phase1-plan.md`.
+- Details: `2026-11-29-design.md`. Build plan: `2026-11-29-phase1-plan.md`. Open decisions and small items: `open-items.md`.
 
 ## Decisions and why
 - 2026-11-29: Next.js for the web, so public sites are server-rendered for Google and WhatsApp previews. The admin stays React.
