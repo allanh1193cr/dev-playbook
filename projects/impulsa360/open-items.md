@@ -1,6 +1,6 @@
 # Impulsa360: open items
 
-Last updated: 2026-12-02 (after Task 20). Keep this list current at every stop.
+Last updated: 2026-12-03 (after Task 22). Keep this list current at every stop.
 
 ## 1. Decisions the owner still has to make
 
@@ -18,7 +18,7 @@ Last updated: 2026-12-02 (after Task 20). Keep this list current at every stop.
 - **Env checklist.** `API_URL` unset makes the web return 500. Add it, `APP_SIGNING_KEY` and the WhatsApp keys to the deploy checklist.
 - **Access logs.** Hide the client link token (`/cita/{token}`, `public/links/{token}`) in web and API logs.
 - **Shared rate-limit store.** Limit counters live in memory on one server. With more than one server they must move to a shared store.
-- **Manual browser check.** The owner checks the calendar at phone size (390px) and on desktop.
+- **Manual browser check.** The owner checks the calendar, booking actions (Atendida, Mover, Cancelar with Deshacer, drag, + Reserva) and the Servicios, Equipo and Horario screens at phone size (390px) and on desktop.
 
 ## 3. Carried to later tasks in the plan
 
@@ -27,6 +27,7 @@ Last updated: 2026-12-02 (after Task 20). Keep this list current at every stop.
   - Write the wording for changes the client made themselves.
   - Listeners must run only after the booking is saved (`AFTER_COMMIT`).
 - **Task 27 (domains):** store the domain status and provider id, and allow only one primary domain per business.
+- **Time off can't be deleted.** The API has no delete for a day off, so a mistaken closure stays. Add it (filtered by business) in a later panel task.
 - **Every task that adds `/api/owner/*` (23, 24, 26, 28):** add its rows to the cross-tenant test.
 - **Later panel task:** add an automated panel test with login (today the owner checks the calendar by hand).
 
@@ -44,6 +45,11 @@ None of these block work. They are fixed or accepted in one pass at the end.
 - GET/HEAD without `Origin` pass the CSRF check (covered by the custom header and SameSite cookies). Document this.
 
 **Panel and calendar**
+- Undo logic is written twice (calendar cancel and archive). Merge into one shared hook.
+- Archiving a category has no confirm step, only the 10 s undo.
+- Two quick actions on the same booking can undo each other's screen state on error.
+- The 10 s undo tests wait 50 ms on cleanup (timing-based, may flake on slow CI).
+- If the browser restores the page from its back/forward cache after a cancel, the booking shows as confirmed until the calendar reloads.
 - Old results show briefly while new ones load.
 - Week view:
   - staff are told apart by colour only;

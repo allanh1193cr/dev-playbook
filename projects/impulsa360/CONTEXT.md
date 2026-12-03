@@ -1,6 +1,6 @@
 # Impulsa360: project context
 
-Last updated: 2026-12-02
+Last updated: 2026-12-03
 
 ## Goal
 A service for local businesses of any type (barbershops first, then salons, nail studios, spas, clinics and vets). Each business gets:
@@ -41,7 +41,8 @@ Not created yet.
 - Tasks 12–17 done and reviewed (2026-12-01): bookings with double-booking protection, move/cancel/attended/no-show, owner booking and client API (with a test that every owner endpoint refuses another business's data), public business website (SEO, Google structured data, privacy page), WhatsApp phone-code verification with send limits, public booking API and signed client links. API 287 tests, web 82 tests.
 - Before go-live: a trusted client IP from the hosting edge so the API can limit per IP (phone codes and public pages); check the WhatsApp code template against Meta's real one.
 - Tasks 18–20 done and reviewed (2026-12-02): booking screens on the public site with WhatsApp code, client booking-link page (move/cancel), end-to-end booking test (phone and desktop), owner panel shell (navigation, business labels, read-only banner, installable), calendar (month/week/day, Persona and Categoría filters). Web 128 tests.
-- Paused after Task 20 so the owner can test (calendar not yet checked in a real browser). Resume at Task 21. JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
+- Tasks 21–22 done and reviewed (2026-12-03): calendar booking actions (Atendida, No asistió, Mover with free times, Cancelar with 10 s Deshacer, drag to move on desktop, + Reserva without code) and the Servicios, Equipo (with each person's hours and days off) and Horario (business closures, booking rules) screens; archive also has 10 s Deshacer. API 293+ tests, web 176 tests.
+- Paused after Task 22 so the owner can test (panel screens not yet checked in a real browser). Resume at Task 23. JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
 
 ## Next steps
 1. Phase 0 business tasks:
@@ -49,7 +50,7 @@ Not created yet.
    - check the Instagram handle and the SIC trademark
    - create the company
    - start Meta Business verification
-2. Continue the Phase 1 plan at Task 21.
+2. Continue the Phase 1 plan at Task 23.
 
 ## Key requests from the owner (in the owner's words)
 - "Everything should be done with just few clicks."
