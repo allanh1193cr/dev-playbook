@@ -42,7 +42,8 @@ Not created yet.
 - Before go-live: a trusted client IP from the hosting edge so the API can limit per IP (phone codes and public pages); check the WhatsApp code template against Meta's real one.
 - Tasks 18–20 done and reviewed (2026-12-02): booking screens on the public site with WhatsApp code, client booking-link page (move/cancel), end-to-end booking test (phone and desktop), owner panel shell (navigation, business labels, read-only banner, installable), calendar (month/week/day, Persona and Categoría filters). Web 128 tests.
 - Tasks 21–22 done and reviewed (2026-12-03): calendar booking actions (Atendida, No asistió, Mover with free times, Cancelar with 10 s Deshacer, drag to move on desktop, + Reserva without code) and the Servicios, Equipo (with each person's hours and days off) and Horario (business closures, booking rules) screens; archive also has 10 s Deshacer. API 293+ tests, web 176 tests.
-- Paused after Task 22 so the owner can test (panel screens not yet checked in a real browser). Resume at Task 23. JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
+- Task 23 done and reviewed (2026-12-03): Clientes (search, history, export, Ley 1581 delete) and Métricas (income, bookings, no-show rate, new clients vs previous period; 3 charts; plain sentence). API 302 tests, web 187 tests.
+- Paused after Task 23 so the owner can test (panel screens not yet checked in a real browser). Resume at Task 24. JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
 
 ## Next steps
 1. Phase 0 business tasks:
@@ -50,7 +51,7 @@ Not created yet.
    - check the Instagram handle and the SIC trademark
    - create the company
    - start Meta Business verification
-2. Continue the Phase 1 plan at Task 23.
+2. Continue the Phase 1 plan at Task 24.
 
 ## Key requests from the owner (in the owner's words)
 - "Everything should be done with just few clicks."

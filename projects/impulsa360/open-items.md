@@ -1,6 +1,6 @@
 # Impulsa360: open items
 
-Last updated: 2026-12-03 (after Task 22). Keep this list current at every stop.
+Last updated: 2026-12-03 (after Task 23). Keep this list current at every stop.
 
 ## 1. Decisions the owner still has to make
 
@@ -9,6 +9,7 @@ Last updated: 2026-12-03 (after Task 22). Keep this list current at every stop.
 | D1 | A staff member works 9–12 and 12–15. Should free times run straight across 12:00 (e.g. a 60 min service at 11:30)? | Yes, merge back-to-back ranges | Today those slots are hidden, so the owner loses bookings without knowing why. |
 | D2 | The clinic template has "Consulta virtual" but we have no video link feature. Keep it? | Remove it until video links exist | Clients may book a virtual visit and get no link. |
 | D3 | A CLOSED business's owner is blocked even from viewing their data (403). OK? | Let them view and export, but not change anything | Ley 1581 and goodwill: a leaving client should be able to take their data. |
+| D5 | Metrics: the design asks for a "busiest hours" strip and one plain sentence per chart, but the task brief left them out. Add them now as a small extra task, or later? | Later, after Phase 1 basics work | Nice for owners, not needed to take bookings. |
 | D4 | When a client's data is deleted, should their old bookings' name and note also be cleared? Today the bookings keep them. | Yes, clear both | Notes are free text and can hold personal data, so deletion is incomplete otherwise. |
 
 ## 2. Must be done before go-live
@@ -60,6 +61,13 @@ None of these block work. They are fixed or accepted in one pass at the end.
 - Missing tests:
   - layout cookie redirect;
   - an auth-path 401 is not redirected.
+
+**Metrics and Clientes**
+- "New clients" reads the whole booking history each time; add a database index later.
+- With a Persona filter, the summary sentence always says that person did 100%.
+- No test for the Categoría filter in metrics, and none for the "Pacientes" label on Clientes.
+- If the first client search fails, later searches stop waiting between keystrokes.
+- Export frees the file right after starting the download; some browsers may cancel it.
 
 **Bookings (API)**
 - `create()` must never run inside an outer transaction (it deadlocks itself). Add a guard or a code note.
