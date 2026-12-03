@@ -32,6 +32,7 @@ Not created yet.
 - 2026-11-29: GitHub Actions, not Jenkins. It's free and there's no server to maintain.
 - 2026-11-29: name Impulsa360. Main domain `impulsa360.co`, plus `impulsa360.com.co`. `impulsa360.com` belongs to someone else.
 - 2026-11-29: Phase 1 sends all WhatsApp messages from our own platform number. Each business connects its own number in Phase 2.
+- 2026-12-03: added a visual design milestone (Tasks 24b and 24c) after Task 24. Style is clean and minimal like Booksy (reference only, nothing copied). It covers the Impulsa360 brand, the panel, a distinct public-site look for each of the 6 business types with licensed default images, and an Impulsa360 home page. Reason: the screens were plain and the public site is what we sell.
 - 2026-11-29: the business owns its domain, its Google profile and its WhatsApp number. If it leaves, it takes them for free.
 
 ## Status
