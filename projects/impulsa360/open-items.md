@@ -1,6 +1,6 @@
 # Impulsa360: open items
 
-Last updated: 2026-12-03 (after Task 23). Keep this list current at every stop.
+Last updated: 2026-12-03 (after Task 24). Keep this list current at every stop.
 
 ## 1. Decisions the owner still has to make
 
@@ -87,6 +87,7 @@ None of these block work. They are fixed or accepted in one pass at the end.
 - No test for parallel code checks.
 
 **Data and setup**
+- Links with an underscore in the domain (a_b.com) are refused by the API although browsers accept them (safe, clear message).
 - Saving a business with an unknown id inserts it silently. Host lookup should lowercase its input, and the suffix-domain match needs a check.
 - Working hours:
   - no `@Valid` on the rules endpoint, so a missing field becomes 0;
