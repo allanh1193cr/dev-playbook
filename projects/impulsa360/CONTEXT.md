@@ -1,6 +1,6 @@
 # Impulsa360: project context
 
-Last updated: 2026-12-03
+Last updated: 2026-12-04
 
 ## Goal
 A service for local businesses of any type (barbershops first, then salons, nail studios, spas, clinics and vets). Each business gets:
@@ -45,7 +45,8 @@ Not created yet.
 - Tasks 21–22 done and reviewed (2026-12-03): calendar booking actions (Atendida, No asistió, Mover with free times, Cancelar with 10 s Deshacer, drag to move on desktop, + Reserva without code) and the Servicios, Equipo (with each person's hours and days off) and Horario (business closures, booking rules) screens; archive also has 10 s Deshacer. API 293+ tests, web 176 tests.
 - Task 23 done and reviewed (2026-12-03): Clientes (search, history, export, Ley 1581 delete) and Métricas (income, bookings, no-show rate, new clients vs previous period; 3 charts; plain sentence). API 302 tests, web 187 tests.
 - Task 24 done and reviewed (2026-12-03): Mi sitio editor (texts, colour with readability check, links; checked on the server too) and printable A6 Google review QR card. API and web tests green (web 200).
-- Paused after Task 24. Next is the visual design milestone: Task 24b, then 24c, then 25. JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
+- Tasks 24b–24c done and reviewed (2026-12-04): Impulsa360 brand (violet orbit logo, Plus Jakarta Sans), design system and restyle of the whole panel and super-admin; public site look per business type (6 templates, 53 licensed Unsplash photos, credits in public/images/CREDITS.md); Impulsa360 home page on the main domain; per-site tab icon and WhatsApp preview card. Lighthouse mobile performance 92–95. Web 258 tests, API 337 tests.
+- Paused after Task 24c so the owner can look at the new design. Resume at Task 25 (WhatsApp notifications). JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
 
 ## Next steps
 1. Phase 0 business tasks:
@@ -53,7 +54,7 @@ Not created yet.
    - check the Instagram handle and the SIC trademark
    - create the company
    - start Meta Business verification
-2. Continue the Phase 1 plan at Task 24b (visual design).
+2. Continue the Phase 1 plan at Task 25.
 
 ## Key requests from the owner (in the owner's words)
 - "Everything should be done with just few clicks."

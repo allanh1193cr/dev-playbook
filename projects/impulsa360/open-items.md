@@ -1,6 +1,6 @@
 # Impulsa360: open items
 
-Last updated: 2026-12-03 (after Task 24). Keep this list current at every stop.
+Last updated: 2026-12-04 (after Task 24c). Keep this list current at every stop.
 
 ## 1. Decisions the owner still has to make
 
@@ -18,8 +18,13 @@ Last updated: 2026-12-03 (after Task 24). Keep this list current at every stop.
 - **WhatsApp template.** Check the code template against Meta's real one; it probably needs the code as a button value too (Task 25).
 - **Env checklist.** `API_URL` unset makes the web return 500. Add it, `APP_SIGNING_KEY` and the WhatsApp keys to the deploy checklist.
 - **Access logs.** Hide the client link token (`/cita/{token}`, `public/links/{token}`) in web and API logs.
+- **Home page settings.** Set `IMPULSA360_WHATSAPP` (your real WhatsApp number; the button stays hidden until then), `PANEL_URL`, `HOME_URL` and `DEMO_SITE_URL`.
+- **Real demo businesses.** The home page shows the 6 example sites; they exist only on your computer. Create them in production (or the links stay hidden).
+- **CI checks out both repos** so the image check between web and API runs.
+- **Image cache.** When a template photo is replaced, give it a new file name (or clear the CDN cache), or visitors may keep seeing the old one.
+- **Real phone speed.** Lighthouse locally gives 92–95, but the design asks for under 2 seconds on a mid-range Android on 4G; check after deploy.
 - **Shared rate-limit store.** Limit counters live in memory on one server. With more than one server they must move to a shared store.
-- **Manual browser check.** The owner checks the calendar, booking actions (Atendida, Mover, Cancelar with Deshacer, drag, + Reserva) and the Servicios, Equipo and Horario screens at phone size (390px) and on desktop.
+- **Manual browser check.** The owner checks the calendar, booking actions, Servicios, Equipo, Horario, Clientes, Métricas, Mi sitio and the new design (panel, 6 public site looks, home page) at phone size (390px) and on desktop.
 
 ## 3. Carried to later tasks in the plan
 
