@@ -1,6 +1,6 @@
 # Impulsa360: project context
 
-Last updated: 2026-12-04
+Last updated: 2026-12-05
 
 ## Goal
 A service for local businesses of any type (barbershops first, then salons, nail studios, spas, clinics and vets). Each business gets:
@@ -46,7 +46,8 @@ Not created yet.
 - Task 23 done and reviewed (2026-12-03): Clientes (search, history, export, Ley 1581 delete) and Métricas (income, bookings, no-show rate, new clients vs previous period; 3 charts; plain sentence). API 302 tests, web 187 tests.
 - Task 24 done and reviewed (2026-12-03): Mi sitio editor (texts, colour with readability check, links; checked on the server too) and printable A6 Google review QR card. API and web tests green (web 200).
 - Tasks 24b–24c done and reviewed (2026-12-04): Impulsa360 brand (violet orbit logo, Plus Jakarta Sans), design system and restyle of the whole panel and super-admin; public site look per business type (6 templates, 53 licensed Unsplash photos, credits in public/images/CREDITS.md); Impulsa360 home page on the main domain; per-site tab icon and WhatsApp preview card. Lighthouse mobile performance 92–95. Web 258 tests, API 337 tests.
-- Paused after Task 24c so the owner can look at the new design. Resume at Task 25 (WhatsApp notifications). JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
+- Tasks 25–27 done and reviewed (2026-12-05): WhatsApp notifications (outbox with retries, confirmation, reminders at 18:00 the day before and 2 h before, moved/cancelled messages with a fresh link, monthly usage per business, templates in impulsa360-api/docs/whatsapp-templates.md); photo uploads (logo, cover, gallery, service and staff photos to object storage, type checked by content, metadata and GPS removed, 60 uploads per hour); custom domains through Cloudflare for SaaS and the super-admin screens (business list, new business wizard with invite link, detail with domains, status, payments and Google checklist). Rate limits now live in the database (work with several servers). API 479 tests, web 287 tests.
+- Paused after Task 27; the owner starts a fresh session to save tokens. Resume at Task 28. JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
 
 ## Next steps
 1. Phase 0 business tasks:
@@ -54,7 +55,7 @@ Not created yet.
    - check the Instagram handle and the SIC trademark
    - create the company
    - start Meta Business verification
-2. Continue the Phase 1 plan at Task 25.
+2. Continue the Phase 1 plan at Task 28.
 
 ## Key requests from the owner (in the owner's words)
 - "Everything should be done with just few clicks."

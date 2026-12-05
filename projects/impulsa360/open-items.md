@@ -1,6 +1,6 @@
 # Impulsa360: open items
 
-Last updated: 2026-12-04 (after Task 24c). Keep this list current at every stop.
+Last updated: 2026-12-05 (after Task 27)
 
 ## 1. Decisions the owner still has to make
 
@@ -15,7 +15,7 @@ Last updated: 2026-12-04 (after Task 24c). Keep this list current at every stop.
 ## 2. Must be done before go-live
 
 - **Per-IP limits.** The hosting edge must give a trusted client IP. The web BFF must drop the browser's `x-forwarded-for` and send its own header. Then the API limits per IP on WhatsApp code requests and on `GET /api/public/**` (public pages have no limit today).
-- **WhatsApp template.** Check the code template against Meta's real one; it probably needs the code as a button value too (Task 25).
+- **WhatsApp templates.** Submit the 5 texts in `impulsa360-api/docs/whatsapp-templates.md` to Meta for approval (the code template's copy-code button is already handled).
 - **Env checklist.** `API_URL` unset makes the web return 500. Add it, `APP_SIGNING_KEY` and the WhatsApp keys to the deploy checklist.
 - **Access logs.** Hide the client link token (`/cita/{token}`, `public/links/{token}`) in web and API logs.
 - **Home page settings.** Set `IMPULSA360_WHATSAPP` (your real WhatsApp number; the button stays hidden until then), `PANEL_URL`, `HOME_URL` and `DEMO_SITE_URL`.
@@ -23,16 +23,17 @@ Last updated: 2026-12-04 (after Task 24c). Keep this list current at every stop.
 - **CI checks out both repos** so the image check between web and API runs.
 - **Image cache.** When a template photo is replaced, give it a new file name (or clear the CDN cache), or visitors may keep seeing the old one.
 - **Real phone speed.** Lighthouse locally gives 92–95, but the design asks for under 2 seconds on a mid-range Android on 4G; check after deploy.
-- **Shared rate-limit store.** Limit counters live in memory on one server. With more than one server they must move to a shared store.
+- **Cloudflare keys.** Set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` in staging and production; the API will not start without them.
+- **Photo storage.** Set `FILES_ENDPOINT`, `FILES_BUCKET`, `FILES_ACCESS_KEY`, `FILES_SECRET_KEY` and `FILES_PUBLIC_BASE` (also at web build time). The R2 bucket holds public photos only; private files need a separate bucket. Add a `nosniff` header rule on the photo domain.
+- **Bare domain.** Each business must forward its bare domain (`barberiaelpaisa.com`) to `www` at its registrar; the super-admin screen shows the steps.
+- **Link tokens.** Client booking-link tokens also sit in queued WhatsApp messages until 1 day after the booking; mask them with the access-log item.
 - **Manual browser check.** The owner checks the calendar, booking actions, Servicios, Equipo, Horario, Clientes, Métricas, Mi sitio and the new design (panel, 6 public site looks, home page) at phone size (390px) and on desktop.
 
 ## 3. Carried to later tasks in the plan
 
-- **Task 25 (notifications)**
-  - The "booking moved" message must carry a fresh client link, because links expire 1 day after the original time.
-  - Write the wording for changes the client made themselves.
-  - Listeners must run only after the booking is saved (`AFTER_COMMIT`).
-- **Task 27 (domains):** store the domain status and provider id, and allow only one primary domain per business.
+- **Orphan photos.** Uploads never saved, or replaced or removed photos, stay in storage. Add a cleanup job, and a storage quota per business.
+- **Uploaded cover in previews.** The WhatsApp preview card and the tab icon still use the template picture and the initial, not the owner's uploaded cover and logo.
+- **Plan allowances.** The super-admin list shows WhatsApp messages sent, but plans have no message allowance yet.
 - **Time off can't be deleted.** The API has no delete for a day off, so a mistaken closure stays. Add it (filtered by business) in a later panel task.
 - **Every task that adds `/api/owner/*` (23, 24, 26, 28):** add its rows to the cross-tenant test.
 - **Later panel task:** add an automated panel test with login (today the owner checks the calendar by hand).
@@ -51,6 +52,8 @@ None of these block work. They are fixed or accepted in one pass at the end.
 - GET/HEAD without `Origin` pass the CSRF check (covered by the custom header and SameSite cookies). Document this.
 
 **Panel and calendar**
+- Upload limit (429) shows the generic error, not "too many uploads".
+- Super-admin: if several primary domains are queued, the first to go live wins, not the latest choice; the list may show the pending new domain during a swap.
 - Undo logic is written twice (calendar cancel and archive). Merge into one shared hook.
 - Archiving a category has no confirm step, only the 10 s undo.
 - Two quick actions on the same booking can undo each other's screen state on error.
