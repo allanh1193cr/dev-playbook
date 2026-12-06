@@ -1,6 +1,6 @@
 # Impulsa360: open items
 
-Last updated: 2026-12-05 (after Task 27)
+Last updated: 2026-12-05 (after Task 30, local part)
 
 ## 1. Decisions the owner still has to make
 
@@ -12,7 +12,19 @@ Last updated: 2026-12-05 (after Task 27)
 | D5 | Metrics: the design asks for a "busiest hours" strip and one plain sentence per chart, but the task brief left them out. Add them now as a small extra task, or later? | Later, after Phase 1 basics work | Nice for owners, not needed to take bookings. |
 | D4 | When a client's data is deleted, should their old bookings' name and note also be cleared? Today the bookings keep them. | Yes, clear both | Notes are free text and can hold personal data, so deletion is incomplete otherwise. |
 
+| D6 | The API health check includes the mail server, so a deploy fails while SMTP is down. Keep it? | Leave mail out of the readiness check | A mail outage should not block a deploy or roll it back. |
+| D7 | Backup failures only show in `docker compose logs backup`. Add an alert? | Later: a simple "backup is older than 2 days" check | Today nobody is told when a backup fails. |
+
 ## 2. Must be done before go-live
+
+- **Task 30, owner steps.** CI, release and deploy files are written and pushed, but nothing on GitHub, the server or Cloudflare is set up. Follow "One-time setup" in `impulsa360-api/docs/running.md`, in order:
+  - secrets `NVD_API_KEY` (api) and `API_REPO_TOKEN` (web), also as Dependabot secrets;
+  - open a pull request and see every check green, then turn on branch protection for `main`;
+  - staging VPS (Hetzner, Docker, cloudflared), GitHub environments `staging` and `production` (you as required reviewer) and their secrets;
+  - first merge → staging deploy → `https://demo.staging.impulsa360.co` loads;
+  - run `backup.sh` then `restore-test.sh` on staging (count above 0);
+  - Cloudflare Access (only your email) on `admin.impulsa360.co` and `admin.staging.impulsa360.co`.
+- **First push runs the workflows.** The push on 2026-12-05 starts CI and release on `main` without secrets or a server, so those first runs fail (the release still builds and pushes the images to GHCR). That is expected until the setup above is done.
 
 - **Per-IP limits.** The hosting edge must give a trusted client IP. The web BFF must drop the browser's `x-forwarded-for` and send its own header. Then the API limits per IP on WhatsApp code requests and on `GET /api/public/**` (public pages have no limit today).
 - **WhatsApp templates.** Submit the 5 texts in `impulsa360-api/docs/whatsapp-templates.md` to Meta for approval (the code template's copy-code button is already handled).
@@ -20,7 +32,6 @@ Last updated: 2026-12-05 (after Task 27)
 - **Access logs.** Hide the client link token (`/cita/{token}`, `public/links/{token}`) in web and API logs.
 - **Home page settings.** Set `IMPULSA360_WHATSAPP` (your real WhatsApp number; the button stays hidden until then), `PANEL_URL`, `HOME_URL` and `DEMO_SITE_URL`.
 - **Real demo businesses.** The home page shows the 6 example sites; they exist only on your computer. Create them in production (or the links stay hidden).
-- **CI checks out both repos** so the image check between web and API runs.
 - **Image cache.** When a template photo is replaced, give it a new file name (or clear the CDN cache), or visitors may keep seeing the old one.
 - **Real phone speed.** Lighthouse locally gives 92–95, but the design asks for under 2 seconds on a mid-range Android on 4G; check after deploy.
 - **Cloudflare keys.** Set `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ZONE_ID` in staging and production; the API will not start without them.
@@ -35,7 +46,10 @@ Last updated: 2026-12-05 (after Task 27)
 - **Uploaded cover in previews.** The WhatsApp preview card and the tab icon still use the template picture and the initial, not the owner's uploaded cover and logo.
 - **Plan allowances.** The super-admin list shows WhatsApp messages sent, but plans have no message allowance yet.
 - **Time off can't be deleted.** The API has no delete for a day off, so a mistaken closure stays. Add it (filtered by business) in a later panel task.
-- **Every task that adds `/api/owner/*` (23, 24, 26, 28):** add its rows to the cross-tenant test.
+- **Every task that adds `/api/owner/*`:** add its rows to the cross-tenant test (done through Task 28).
+- **OWASP check.** CI now runs `dependencyCheckAnalyze` with `NVD_API_KEY` and a cached NVD folder, and the web runs `npm run audit`. Neither has run on GitHub yet; the first OWASP run downloads the whole NVD (slow).
+- **Lighthouse in CI.** Not added (not in the plan). Lighthouse is run by hand (93 mobile after Task 29).
+- **Public site caching.** Site pages are built on every request (the domain lookup is never cached). Lighthouse is 97 anyway, but caching the lookup would let pages be cached.
 - **Later panel task:** add an automated panel test with login (today the owner checks the calendar by hand).
 
 ## 4. Small items for the final review
@@ -47,11 +61,14 @@ None of these block work. They are fixed or accepted in one pass at the end.
 - The BFF passes `Idempotency-Key` and `X-Verification-Token` with no length or format check.
 - No test that picking a new time renews the idempotency key.
 - Open Graph locale is always `es_CO`; it should follow the business locale. Status pages are Spanish only.
+- Public site security policy allows inline scripts (Next needs them on cacheable pages). Everything else is strict. Revisit if Next adds script hashes.
 - `/api/public/{slug}/site` is served by slug alone, not tied to the host.
 - Host routing edge cases: `/%70anel`, `//panel`, a trailing-dot host, `www.panel.*`, `api/bffX`, a favicon pattern without its backslash. IPv6 and underscore hosts return 404 (accepted).
 - GET/HEAD without `Origin` pass the CSRF check (covered by the custom header and SameSite cookies). Document this.
 
 **Panel and calendar**
+- Actividad: a huge page number returns 500 (overflow); no loading text on first load; the page check is written twice.
+- Actividad: super-admin actions from before Task 28 stay hidden from the owner.
 - Upload limit (429) shows the generic error, not "too many uploads".
 - Super-admin: if several primary domains are queued, the first to go live wins, not the latest choice; the list may show the pending new domain during a swap.
 - Undo logic is written twice (calendar cancel and archive). Merge into one shared hook.
@@ -69,6 +86,17 @@ None of these block work. They are fixed or accepted in one pass at the end.
 - Missing tests:
   - layout cookie redirect;
   - an auth-path 401 is not redirected.
+
+- Calendar move is optimistic: a filter change before the API confirms may reload stale bookings and hide the moved one (seen in Task 29, not tested).
+
+**End-to-end tests (Task 29)**
+- The owner-day test books today, so it fails in the last ~20 minutes before midnight Bogotá time.
+- Slow: 1–2.5 min per project, 8 min timeout. The WireMock port default is tied to `e2e-stack.sh`.
+
+**CI and deploy (Task 30)**
+- Web image is about 1.07 GB (`next start`); Next's standalone output would shrink it.
+- A replaced `backup.sh` reaches the backup container only when it is recreated (single-file bind mount).
+- Not testable until staging exists: GHCR push, SSH deploy, the tunnel, R2 upload with a bucket-scoped token, smoke tests.
 
 **Metrics and Clientes**
 - "New clients" reads the whole booking history each time; add a database index later.

@@ -12,8 +12,8 @@ A service for local businesses of any type (barbershops first, then salons, nail
 We sell it with a setup fee plus a monthly plan. Starting in Manizales, Colombia; Spanish first, English later.
 
 ## Repos and how to run
-Not created yet.
-- Planned repos: `impulsa360-api` (Spring Boot) and `impulsa360-web` (Next.js), next to prestamos in `Documents/Proyectos`.
+- `github.com/allanh1193cr/impulsa360-api` (Spring Boot) and `github.com/allanh1193cr/impulsa360-web` (Next.js), both private. Clone them side by side (the web e2e uses `../impulsa360-api`).
+- How to run, deploy, roll back and test backups: `docs/running.md` in each repo.
 - Run everything with `npm run start:all` in the web repo.
 - Local URLs:
   - public sites: `<slug>.localhost:3000`
@@ -47,7 +47,11 @@ Not created yet.
 - Task 24 done and reviewed (2026-12-03): Mi sitio editor (texts, colour with readability check, links; checked on the server too) and printable A6 Google review QR card. API and web tests green (web 200).
 - Tasks 24b–24c done and reviewed (2026-12-04): Impulsa360 brand (violet orbit logo, Plus Jakarta Sans), design system and restyle of the whole panel and super-admin; public site look per business type (6 templates, 53 licensed Unsplash photos, credits in public/images/CREDITS.md); Impulsa360 home page on the main domain; per-site tab icon and WhatsApp preview card. Lighthouse mobile performance 92–95. Web 258 tests, API 337 tests.
 - Tasks 25–27 done and reviewed (2026-12-05): WhatsApp notifications (outbox with retries, confirmation, reminders at 18:00 the day before and 2 h before, moved/cancelled messages with a fresh link, monthly usage per business, templates in impulsa360-api/docs/whatsapp-templates.md); photo uploads (logo, cover, gallery, service and staff photos to object storage, type checked by content, metadata and GPS removed, 60 uploads per hour); custom domains through Cloudflare for SaaS and the super-admin screens (business list, new business wizard with invite link, detail with domains, status, payments and Google checklist). Rate limits now live in the database (work with several servers). API 479 tests, web 287 tests.
-- Paused after Task 27; the owner starts a fresh session to save tokens. Resume at Task 28. JDK 21 lives in `C:\Users\allan\.jdks\temurin-21.0.13` because something keeps deleting files from the Program Files install. Progress ledger: `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/progress.md` (git-ignored).
+- Task 28 done and reviewed (2026-12-05): security hardening (CSP, headers, OWASP dependency check set up) and the owner's "Actividad" screen. API 499 tests, web 301 tests.
+- Task 29 done and reviewed (2026-12-05): full-stack e2e suite, 6 of 6 green in about 3.3 min; Lighthouse mobile 93.
+- Task 30 local part done and reviewed (2026-12-05): CI in both repos (checks, OWASP check, npm audit, e2e with both repos), release workflows (image to GHCR → staging → production after your approval), production compose with Cloudflare tunnel, deploy/rollback script, encrypted daily backups to R2 with a restore test. Checked locally only. First push to GitHub on 2026-12-05.
+- Not done in Task 30 (needs you): GitHub secrets and environments, branch protection, staging VPS, first deploy, backup test on staging, Cloudflare Access. Steps: `impulsa360-api/docs/running.md`, "One-time setup".
+- Work moves to the owner's Mac. The SDD ledger and shared rules are copied to `projects/impulsa360/sdd/` so they travel with git (see `HANDOVER.md`).
 
 ## Next steps
 1. Phase 0 business tasks:
@@ -55,7 +59,8 @@ Not created yet.
    - check the Instagram handle and the SIC trademark
    - create the company
    - start Meta Business verification
-2. Continue the Phase 1 plan at Task 28.
+2. Task 30 owner steps (above), then Task 31 (owner guide in Spanish + this file).
+3. Final whole-branch review (covers `open-items.md` §4).
 
 ## Key requests from the owner (in the owner's words)
 - "Everything should be done with just few clicks."

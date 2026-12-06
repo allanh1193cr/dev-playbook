@@ -2,7 +2,7 @@
 
 Read this first in any new session that continues the Phase 1 build. It covers how the work is run and what was decided along the way. It links to the other docs instead of repeating them.
 
-Last updated: 2026-12-05, after Task 27.
+Last updated: 2026-12-05, after Task 30 (local part). Work continues on the owner's Mac.
 
 ## 1. Read in this order
 
@@ -20,22 +20,19 @@ The app repos have their own `AGENTS.md`, plus `docs/running.md` in both and `do
 ## 2. Where we are
 
 - **Done:**
-  - Tasks 1–27, plus the visual design milestone (24b, 24c).
+  - Tasks 1–29, plus the visual design milestone (24b, 24c).
+  - Task 30, local part: workflows, Dockerfiles, deploy files, backup and restore scripts. The owner-gated steps are not done (see the table).
   - Every task was reviewed, and every fix was re-reviewed.
 - **Commits:**
-  - Committed locally on `main` in `impulsa360-api`, `impulsa360-web` and `dev-playbook`.
-  - Nothing has been pushed, and the owner has not asked for a push.
-- **Heads at handover:**
-  - api `a0ebfe2`, with 479 tests;
-  - web `447c26f`, with 287 tests and an e2e booking test.
+  - Committed on `main` in `impulsa360-api`, `impulsa360-web` and `dev-playbook`.
+  - First pushed to GitHub on 2026-12-05, at the owner's request, to move to the Mac. Push again only when the owner asks.
+- **Tests:** api 499; web 301 plus the e2e suite (6 of 6).
 
 ### What is left, in order
 
 | Step | What | Notes |
 |---|---|---|
-| Task 28 | Security hardening and the owner's "Actividad" screen | Pick up the carries in §6. |
-| Task 29 | Full-stack end-to-end suite | Add a panel e2e with a TOTP login. Today the owner checks the panel by hand. |
-| Task 30 | CI, images, staging and production, backups | Takes most of the go-live list in `open-items.md` §2. |
+| Task 30, owner steps | Secrets, branch protection, staging VPS, first deploy, backup test on staging, Cloudflare Access | Each needs the owner's explicit OK. Order and exact names: `impulsa360-api/docs/running.md`, "One-time setup". |
 | Task 31 | Owner guide and project context | Update `CONTEXT.md` and this file. |
 | Final review | One review of the whole branch | Covers every "minor (deferred)" line in the ledger and `open-items.md` §4. |
 | Owner decisions | D1–D5 in `open-items.md` §1 | Ask at a stop. Don't block on them. |
@@ -43,11 +40,11 @@ The app repos have their own `AGENTS.md`, plus `docs/running.md` in both and `do
 ## 3. How we implement
 
 - **Method:** the `superpowers:subagent-driven-development` skill. Run one fresh implementer agent per task. The main session only coordinates; it doesn't write feature code.
-- **Shared folder:** `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/`. It is git-ignored and exists only on this PC. It holds:
+- **Shared folder:** `dev-playbook/.superpowers/sdd/2026-11-29-phase1-plan/`. It is git-ignored, so it does not travel between computers. On a new computer, create it, copy in the files from `projects/impulsa360/sdd/` (tracked copies of the rules and the ledger, saved 2026-12-05), and write the plan path into a `plan-path` file. Briefs and reports are not copied; regenerate a brief with the script. It holds:
   - `implementer-rules.md`, `reviewer-rules.md`, `global-constraints.md`, `preflight.md` (rulings C1–C23) and `milestone-e2-rules.md`;
   - `task-N-brief.md` and `task-N-report.md` for each task;
   - `progress.md`, the ledger. Every dispatch, review, ruling and deferred minor is logged there.
-- **Scripts:** set `S=/c/Users/allan/.claude/plugins/cache/superpowers-marketplace/superpowers/7.0.2/skills/subagent-driven-development/scripts`.
+- **Scripts:** set `S` to the skill's `scripts` folder, `~/.claude/plugins/cache/superpowers-marketplace/superpowers/<version>/skills/subagent-driven-development/scripts` (version 7.0.2 on the Windows PC).
   - Brief: `cd dev-playbook && bash $S/task-brief projects/impulsa360/2026-11-29-phase1-plan.md N`.
   - Review diff: `cd <repo> && bash $S/review-package <abs path to plan> BASE HEAD`.
 - **Implementer prompt:**
@@ -62,13 +59,15 @@ The app repos have their own `AGENTS.md`, plus `docs/running.md` in both and `do
 - **Gates** (the implementer must pass them before committing):
   - API: `./gradlew spotlessApply check`.
   - Web: `npm run check`, plus `npm run e2e -- booking` when the booking flow changes.
-- **Commits:** local only, never push. The git identity is already set per repo; never change it. End every commit with `Co-Authored-By: Claude <model> <noreply@anthropic.com>`.
+- **Commits:** commit per task; push only when the owner asks. The git identity is already set per repo; never change it. End every commit with `Co-Authored-By: Claude <model> <noreply@anthropic.com>`.
 - **Stop points:** the owner sets them ("finish N, then N+1, then stop"). Record the current rule in the ledger. At each stop:
   1. Update `CONTEXT.md` and `open-items.md`.
   2. Commit dev-playbook.
   3. Report in plain words: what was built, what the reviews caught, how to test, and the open decisions.
 
 ### Environment quirks
+
+These are from the Windows PC. On the Mac, check JDK 21 (`java -version`), Docker, Node and the ports below before the first run.
 
 - **JDK:** JDK 21 is at `C:\Users\allan\.jdks\temurin-21.0.13`. Use `export JAVA_HOME=/c/Users/allan/.jdks/temurin-21.0.13`. Something on the PC empties the Program Files copy.
 - **Docker:** Docker Desktop is sometimes stopped. Start it with `Start-Process "C:\Program Files\Docker\Docker\Docker Desktop.exe"`, then wait for `docker info`.
@@ -175,9 +174,8 @@ The decisions with dates are in `CONTEXT.md`. The ones below were made during th
   - a panel login with TOTP (the demo secret is in `impulsa360-web/docs/running.md`);
   - cover the calendar actions, the catalog screens and uploads;
   - reuse the isolated e2e stack.
-- **Task 30 (CI and deploy):**
-  - CI checks out both repos, so the cross-repo image test runs;
-  - every env var on the go-live list: `API_URL`, `APP_SIGNING_KEY`, WhatsApp, `CLOUDFLARE_*`, `FILES_*` (also at web build time), and the home page settings;
+- **Task 30 (owner steps, after the local part):**
+  - follow "One-time setup" in `impulsa360-api/docs/running.md`; every step needs the owner's explicit OK;
   - R2 holds public photos only, with a `nosniff` rule;
   - production demo businesses for the home page links;
   - a check of phone speed on a real device.
