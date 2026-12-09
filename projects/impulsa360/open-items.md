@@ -1,6 +1,6 @@
 # Impulsa360: open items
 
-Last updated: 2026-12-05 (after Task 30, local part)
+Last updated: 2026-12-09 (after the final review)
 
 ## 1. Decisions the owner still has to make
 
@@ -133,3 +133,10 @@ None of these block work. They are fixed or accepted in one pass at the end.
 - Cross-tenant test skips mappings with no HTTP method.
 - Phone parser: "57-300…" without `+` is not retried (accepted).
 - Minor: a vacuous startup test, the MinIO image digest comment, `.gitattributes` for `*.jar`.
+
+**After the final review (2026-12-09), left for later**
+- Per-IP limits (see §2) also cover the forwarded-IP header the web passes on.
+- Account lockout and password-reset limits: tune once real traffic is known.
+- Pin the database time zone to UTC.
+- Write logins and password resets to the activity log.
+- On staging, check that one business photo loads through `/_next/image`.

@@ -312,3 +312,15 @@ Task 31: review (sonnet) — Spec ✅, Approved, 0 Critical/Important; minors: g
 Task 31: complete (web d6da529..e9bd200, playbook b81b3ba..c34f1d6, review clean)
 Task 31: minor (deferred, UI seen during capture): file inputs show browser English "Choose File"; Agregar Barbero dialog has no left padding at 390px; new staff checked services not saved once (script left right after Guardar — verify).
 All 31 tasks done locally. Next: Task 30 owner steps (need OK), then the final whole-branch review.
+FINAL REVIEW started 2026-12-09 (owner asked: final review + fix small app issues).
+Ruling: final review reads both repos at HEAD (api 1a91fca, web e9bd200) plus the ledger's deferred/parked lines and open-items §4, not a from-empty diff package — both repos began empty, so the branch diff is the whole codebase and a single package file would be unreadably large — cost if wrong: reviewer may sample rather than read every line.
+FINAL REVIEW (opus): Ready after fixes — 0 Critical, 3 Important (I1 super-admin login via panel host; I2 no rate limit on reset requests + unbounded mail queue; I3 client deletion leaves attendee_name/note/phone_verification), 5 Minor; triage 61 items, 5 FIX. Full: final-review.md.
+Ruling: I3 fixed now (clear booking attendee_name+note, delete phone_verification rows on client deletion) although parked as owner decision — Ley 1581 deletion must be complete and the panel already promises it — cost if wrong: owner loses those notes for deleted clients only.
+Ruling: mail removed from the readiness/health check used by deploys (owner's open question D6) — an SMTP outage must not block or roll back deploys; mail failures stay visible in logs — cost if wrong: one-line revert.
+Ruling: Cloudflare rate-limit rule on /api/bff/public/* added to running.md owner steps (no code). M1/M2/M3/M5 LATER (M1 already on go-live list). M4 investigated in the fix wave.
+Final fix wave dispatched (opus, BASE api 1a91fca, web e9bd200): I1, I2, I3, health-without-mail, CF rule doc, M4 check, 3 small UI issues.
+Final fix wave: api 1a91fca..8c402e7, web e9bd200..d568ebd (api 505, web 308, e2e 7+1 skipped). Concerns: direct API caller can pick either login kind; global reset cap can be exhausted (1h).
+Final fix wave re-review (opus): Approved; staging photo check still to do; 2 new Minor.
+FINAL REVIEW: complete (api 1a91fca..8c402e7, web e9bd200..d568ebd). Later items listed in open-items.md. Detailed findings stay in final-review.md (local only, not committed).
+Ruling: keep this workspace instead of deleting it — HANDOVER points to it and the owner continues on the Mac — cost if wrong: a stale git-ignored folder on this PC.
+Phase 1 plan DONE 2026-12-09. Remaining: Task 30 owner setup steps, go-live list (open-items §2).
