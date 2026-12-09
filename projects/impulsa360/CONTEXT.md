@@ -1,6 +1,6 @@
 # Impulsa360: project context
 
-Last updated: 2026-12-05
+Last updated: 2026-12-09
 
 ## Goal
 A service for local businesses of any type (barbershops first, then salons, nail studios, spas, clinics and vets). Each business gets:
@@ -52,15 +52,18 @@ We sell it with a setup fee plus a monthly plan. Starting in Manizales, Colombia
 - Task 30 local part done and reviewed (2026-12-05): CI in both repos (checks, OWASP check, npm audit, e2e with both repos), release workflows (image to GHCR → staging → production after your approval), production compose with Cloudflare tunnel, deploy/rollback script, encrypted daily backups to R2 with a restore test. Checked locally only. First push to GitHub on 2026-12-05.
 - Not done in Task 30 (needs you): GitHub secrets and environments, branch protection, staging VPS, first deploy, backup test on staging, Cloudflare Access. Steps: `impulsa360-api/docs/running.md`, "One-time setup".
 - Work moves to the owner's Mac. The SDD ledger and shared rules are copied to `projects/impulsa360/sdd/` so they travel with git (see `HANDOVER.md`).
+- Task 31 done (2026-12-09): owner guide in plain Spanish with phone screenshots of the demo business (`impulsa360-web/docs/owner-guide.md`).
+- Phase 1 complete locally (Tasks 1–31). Not on staging yet: Task 30's GitHub, server and Cloudflare steps wait for you (`impulsa360-api/docs/running.md`, "One-time setup").
 
 ## Next steps
-1. Phase 0 business tasks:
+1. Task 30 owner steps (above), then deploy to staging and check it there.
+2. Phase 0 business tasks:
    - buy `impulsa360.co` and `impulsa360.com.co`
    - check the Instagram handle and the SIC trademark
    - create the company
    - start Meta Business verification
-2. Task 30 owner steps (above), then Task 31 (owner guide in Spanish + this file).
 3. Final whole-branch review (covers `open-items.md` §4).
+4. Phase 2 (design §15): connect each business's own WhatsApp number, the menu booking bot, automatic review requests, full metrics, a monthly WhatsApp report, a calendar feed for Google Calendar or iPhone, and plan limits enforced.
 
 ## Key requests from the owner (in the owner's words)
 - "Everything should be done with just few clicks."
