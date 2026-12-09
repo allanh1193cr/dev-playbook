@@ -304,3 +304,11 @@ Task 30: fix round 1 re-review (sonnet) — Approved, 5/5 fixed, 2 new Minor (in
 Task 30: complete (local part; api daf35a3..1a91fca, web bc80e94..d6da529, review clean)
 Ruling: owner asked to push all repos (2026-12-05) to continue on the Mac — pushed main of api, web, dev-playbook; ledger + shared rules copied to projects/impulsa360/sdd/ (tracked) since .superpowers is git-ignored — cost if wrong: ledger text is in a private repo.
 STOP: work moves to owner's Mac. Next: Task 30 owner steps (need OK), then Task 31, then final review.
+Ruling: T31 status line says "Phase 1 complete locally; staging waits on owner steps" instead of "complete on staging" — staging not provisioned (owner-gated) — cost if wrong: one-line edit after go-live.
+Task 31: dispatched (opus, BASE web d6da529, playbook b81b3ba)
+2026-12-09: pushed api 1a91fca, web d6da529 (workflow scope added by owner). Task 31: implementer resumed after weekly limit.
+Task 31: implemented web e9bd200, playbook c34f1d6 (concerns: English file picker text, dialog padding at 390px, staff services maybe not saved once)
+Task 31: review (sonnet) — Spec ✅, Approved, 0 Critical/Important; minors: guide says "Precio (COP)" (UI uses {currency}); mover.png doesn't show the WhatsApp checkbox.
+Task 31: complete (web d6da529..e9bd200, playbook b81b3ba..c34f1d6, review clean)
+Task 31: minor (deferred, UI seen during capture): file inputs show browser English "Choose File"; Agregar Barbero dialog has no left padding at 390px; new staff checked services not saved once (script left right after Guardar — verify).
+All 31 tasks done locally. Next: Task 30 owner steps (need OK), then the final whole-branch review.

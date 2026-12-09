@@ -96,6 +96,7 @@ None of these block work. They are fixed or accepted in one pass at the end.
 **CI and deploy (Task 30)**
 - Web image is about 1.07 GB (`next start`); Next's standalone output would shrink it.
 - A replaced `backup.sh` reaches the backup container only when it is recreated (single-file bind mount).
+- Panel at phone width (seen in Task 31): photo fields show the browser's English "Choose File"; the Agregar Barbero dialog has no left padding; once, a new team member's ticked services were not saved (check whether it is the app or the capture script).
 - Not testable until staging exists: GHCR push, SSH deploy, the tunnel, R2 upload with a bucket-scoped token, smoke tests.
 
 **Metrics and Clientes**
