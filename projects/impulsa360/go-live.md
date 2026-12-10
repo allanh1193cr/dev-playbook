@@ -35,7 +35,7 @@ Last updated: 2026-12-10. Tick items as they are done. Details for each infrastr
 19. [ ] First staging deploy (set `API_TAG`/`WEB_TAG` once), create the demo business, `https://demo.staging.impulsa360.co` loads.
 20. [ ] Backup and restore test on staging (`Businesses restored:` above 0).
 21. [ ] Full test on staging with the Meta **test number**: book, receive the code, confirm, panel, photos.
-22. [ ] Branch protection on `main` in both repos.
+22. [x] Branch protection: not available on the free plan for private repos. Instead staging deploys only after CI passes on `main` and production only when the owner runs Release by hand (see `impulsa360-api/docs/running.md`).
 
 ## Phase D. Real WhatsApp number (needs step 2 for a few days, likely step 3)
 
