@@ -29,7 +29,7 @@ Tell me in 5 lines where we are, then continue with the next step in PHASE2-STAT
 
 | # | Stage | Status | Design | Plan |
 |---|---|---|---|---|
-| 1 | Booking with WhatsApp confirmation | **Built on branch `stage1-whatsapp-confirmation`, not merged; owner setup pending (template, webhook, env vars)** | `2026-12-10-phase2-design.md` §Stage 1 | `impulsa360-api/docs/superpowers/plans/2026-12-10-whatsapp-confirmation.md` |
+| 1 | Booking with WhatsApp confirmation | **Built and fully reviewed on branch `stage1-whatsapp-confirmation` in api and web (2026-12-11). Not merged, not pushed. Owner: approve merge; then setup (template, webhook, env vars)** | `2026-12-10-phase2-design.md` §Stage 1 | `impulsa360-api/docs/superpowers/plans/2026-12-10-whatsapp-confirmation.md` |
 | 2 | Visual redesign | Not started: needs its design conversation with mockups | outline in the design | none |
 | 3 | Sales | Not started: needs design | outline | none |
 | 4 | Inventory and commissions | Not started: needs design | outline | none |
@@ -40,7 +40,17 @@ A stage without a plan starts with a design conversation with the owner (brainst
 
 ## Next step
 
-Stage 1: build the plan, subagent-driven, from its first unchecked task (see `sdd/phase2-stage1-progress.md`).
+1. Owner: say whether to merge `stage1-whatsapp-confirmation` into `main` in both repos and push.
+2. Owner + Claude: stage 1 setup (`impulsa360-api/docs/running.md` step 12): submit `confirmar_cita` in WhatsApp Manager, create `WHATSAPP_APP_SECRET` / `WHATSAPP_VERIFY_TOKEN` (owner pastes them into `.env`, never in chat), route `hooks.impulsa360.co` to the API and subscribe the Meta webhook.
+3. Stage 2 (visual redesign) in a **new session**: design conversation with mockups first.
+
+### Stage 1 decisions Claude made during the build (owner may override)
+- Kept: dropping the per-phone hourly limit was reversed after the final review; the spec's 5/hour stays.
+- Existing tests keep CONFIRMED bookings by turning the setting off for their business; new tests cover PENDING.
+- The confirmation token is stored in the outgoing-message row (needed when sending), like the manage-link tokens already are.
+- `NOT_CONFIRMED` errors now answer 409 everywhere; its text is "Esta reserva ya no se puede cambiar."
+- Owner-day browser test runs with confirmation off so it never depends on the time of day; the booking test covers the pending path.
+- Left for later (reviewed, low risk): `whatsapp_inbound` rows are never purged; rate-limit rows are kept 8 days; Meta numbers outside Colombia that are not E.164; a tap retried by Meta after the deadline gets "no longer pending"; the `phone_verification` table is dropped in a later release.
 
 ## Test environment on the Windows PC (state on 2026-12-10)
 
@@ -53,4 +63,5 @@ Stage 1: build the plan, subagent-driven, from its first unchecked task (see `sd
 
 - impulsa360-api: `785f765` SMTP STARTTLS, `9bd19c1` owner invitation email, the stage 1 plan (`c46248f`).
 - impulsa360-web: `cbef039` forgot-password screen.
-- impulsa360-api, branch `stage1-whatsapp-confirmation` (not merged): `cc8f43b` PENDING state and settings, `af02e0c` web bookings wait for confirmation, `9a332c0` book without a code and limits, `2f26674` confirmation request with buttons, `3380cfe` Meta webhook and the client's tap, `227e663` expiry job and owner Confirmar, `2eb959c` message fix, `5d2ce06` setup docs. Owner setup is in `impulsa360-api/docs/running.md` step 12.
+- impulsa360-api, branch `stage1-whatsapp-confirmation` (not merged): `cc8f43b` PENDING state and settings, `af02e0c` web bookings wait for confirmation, `9a332c0` book without a code and limits, `2f26674` confirmation request with buttons, `3380cfe` Meta webhook and the client's tap, `227e663` expiry job and owner Confirmar, `2eb959c` message fix, `5d2ce06` setup docs, `102cb43` final-review fixes. Owner setup is in `impulsa360-api/docs/running.md` step 12.
+- impulsa360-web, branch `stage1-whatsapp-confirmation` (not merged): `1cf3db6` booking without a code + pending screen, `15cb084` panel Por confirmar / Confirmar / setting / block, `bfdfaa6` e2e fix.
