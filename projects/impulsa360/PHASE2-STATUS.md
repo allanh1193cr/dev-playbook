@@ -1,0 +1,55 @@
+# Impulsa360 phase 2: status and handoff
+
+Read this first in a new session. It is the only file that says where phase 2 stands. Update it at the end of every stage (and whenever a session stops mid-stage), commit it and push dev-playbook.
+
+## How sessions work in phase 2
+
+One Claude session per stage (a long stage may take two). A session:
+
+1. Starts with the prompt below.
+2. Reads this file, the design (`2026-12-10-phase2-design.md`) and the plan of the current stage.
+3. Builds the stage (subagent-driven: a fresh agent per task, a reviewer per task, a whole-branch review at the end). The ledger of tasks done lives in `sdd/phase2-stage<N>-progress.md` here, so a new session can continue mid-stage.
+4. Ends by updating this file: stage status, commits, what the owner must do, what is next. Then commits and pushes dev-playbook, and tells the owner "stage N done, open a new session with the prompt in PHASE2-STATUS.md".
+
+Rules carried over from phase 1: commit per task; push and deploy only when the owner says so (the owner said "start with everything" for stage 1 on 2026-12-10, which covers commits and local test deploys on the PC; ask before pushing); never type or read secrets; personal git identity only (`allanh1193@outlook.com`).
+
+### Prompt for a new session
+
+```
+Continue Impulsa360 phase 2.
+Read C:/Users/allan/Documents/Proyectos/dev-playbook/AGENTS.md, then
+dev-playbook/projects/impulsa360/CONTEXT.md and dev-playbook/projects/impulsa360/PHASE2-STATUS.md.
+Check git log and git status in impulsa360-api, impulsa360-web and dev-playbook.
+Tell me in 5 lines where we are, then continue with the next step in PHASE2-STATUS.md.
+```
+
+(On the Mac the repos are under `~/Documents/Code/` instead of `C:/Users/allan/Documents/Proyectos/`.)
+
+## Stages
+
+| # | Stage | Status | Design | Plan |
+|---|---|---|---|---|
+| 1 | Booking with WhatsApp confirmation | **In progress** (plan approved 2026-12-10) | `2026-12-10-phase2-design.md` §Stage 1 | `impulsa360-api/docs/superpowers/plans/2026-12-10-whatsapp-confirmation.md` |
+| 2 | Visual redesign | Not started: needs its design conversation with mockups | outline in the design | none |
+| 3 | Sales | Not started: needs design | outline | none |
+| 4 | Inventory and commissions | Not started: needs design | outline | none |
+| 5 | Owner guidance | Not started: needs design | outline | none |
+| 6 | Finding services on large menus | Not started: needs research and mockups | outline | none |
+
+A stage without a plan starts with a design conversation with the owner (brainstorming), then a plan, then the build.
+
+## Next step
+
+Stage 1: build the plan, subagent-driven, from its first unchecked task (see `sdd/phase2-stage1-progress.md`).
+
+## Test environment on the Windows PC (state on 2026-12-10)
+
+- `C:/Users/allan/Documents/Proyectos/impulsa360-pc/`: `compose.prod.yml` + `.env` (secrets, not in git) + README with start, stop and update commands. Images are built locally and tagged in `.env` (`API_TAG`, `WEB_TAG`).
+- Cloudflare: tunnel `impulsa360-pc` → `http://web:3000` for `impulsa360.co` and `*.impulsa360.co`; Access app "Impulsa360 (testing, owner only)" lets in only the owner's email.
+- Email works: Resend, domain verified, SMTP in `.env`.
+- Still pending for the PC: R2 (owner turns it on in the dashboard; then buckets), WhatsApp test number token and phone number ID in `.env`.
+
+## Unpushed commits (owner decides when to push)
+
+- impulsa360-api: `785f765` SMTP STARTTLS, `9bd19c1` owner invitation email, the stage 1 plan.
+- impulsa360-web: `cbef039` forgot-password screen.

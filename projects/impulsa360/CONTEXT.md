@@ -36,6 +36,8 @@ We sell it with a setup fee plus a monthly plan. Starting in Manizales, Colombia
 - 2026-11-29: the business owns its domain, its Google profile and its WhatsApp number. If it leaves, it takes them for free.
 
 ## Status
+
+**Phase 2 (from 2026-12-10): read `PHASE2-STATUS.md` first.** It has the stage table, the next step and the prompt for a new session.
 - Design approved 2026-11-29.
 - Phase 1 plan written, then amended with 23 preflight fixes (2026-11-30).
 - Tasks 1–11 of 31 done and reviewed (2026-11-30): skeletons, business/domain tables, phone numbers, six templates, owner/admin login with TOTP, BFF and login screens, catalog (categories, services, staff), create business from template, working hours/time off/booking rules, free-slot calculation (backend only after Task 7). Repos `impulsa360-api` and `impulsa360-web` in `Documents/Proyectos`, commits local only (not pushed).
