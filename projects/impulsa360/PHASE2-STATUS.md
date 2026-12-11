@@ -30,7 +30,7 @@ Tell me in 5 lines where we are, then continue with the next step in PHASE2-STAT
 | # | Stage | Status | Design | Plan |
 |---|---|---|---|---|
 | 1 | Booking with WhatsApp confirmation | **Built and fully reviewed on branch `stage1-whatsapp-confirmation` in api and web (2026-12-11). Not merged, not pushed. Owner: approve merge; then setup (template, webhook, env vars)** | `2026-12-10-phase2-design.md` §Stage 1 | `impulsa360-api/docs/superpowers/plans/2026-12-10-whatsapp-confirmation.md` |
-| 2 | Visual redesign | Not started: needs its design conversation with mockups | outline in the design | none |
+| 2 | Visual redesign | **Moved to the end by the owner (2026-12-11): done after stage 6.** The owner has no reference apps in mind and handed the direction to Claude: mockups based on the design's goals ("beautiful but not full of things", navy and orange, calm). Starts from the stage 1 branch (or `main` once merged). Trade-off accepted: screens from stages 3 to 6 are built in the current look and restyled here | outline in the design | none |
 | 3 | Sales | Not started: needs design | outline | none |
 | 4 | Inventory and commissions | Not started: needs design | outline | none |
 | 5 | Owner guidance | Not started: needs design | outline | none |
@@ -40,9 +40,10 @@ A stage without a plan starts with a design conversation with the owner (brainst
 
 ## Next step
 
-1. Owner: say whether to merge `stage1-whatsapp-confirmation` into `main` in both repos and push.
-2. Owner + Claude: stage 1 setup (`impulsa360-api/docs/running.md` step 12): submit `confirmar_cita` in WhatsApp Manager, create `WHATSAPP_APP_SECRET` / `WHATSAPP_VERIFY_TOKEN` (owner pastes them into `.env`, never in chat), route `hooks.impulsa360.co` to the API and subscribe the Meta webhook.
-3. Stage 2 (visual redesign) in a **new session**: design conversation with mockups first.
+Order now: 1 → 3 → 4 → 5 → 6 → 2. The owner said (2026-12-11) to keep everything local for now: no merge, no push.
+
+1. Stage 3 (sales) in a **new session**: design conversation with the owner first (open points are in the design's stage 3 outline). It builds on the stage 1 branch, so ask the owner whether to merge `stage1-whatsapp-confirmation` into `main` locally before starting.
+2. Owner + Claude, whenever the owner wants: stage 1 setup (`impulsa360-api/docs/running.md` step 12): submit `confirmar_cita` in WhatsApp Manager, create `WHATSAPP_APP_SECRET` / `WHATSAPP_VERIFY_TOKEN` (owner pastes them into `.env`, never in chat), route `hooks.impulsa360.co` to the API and subscribe the Meta webhook.
 
 ### Stage 1 decisions Claude made during the build (owner may override)
 - Kept: dropping the per-phone hourly limit was reversed after the final review; the spec's 5/hour stays.
