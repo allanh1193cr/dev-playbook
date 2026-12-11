@@ -29,7 +29,7 @@ Tell me in 5 lines where we are, then continue with the next step in PHASE2-STAT
 
 | # | Stage | Status | Design | Plan |
 |---|---|---|---|---|
-| 1 | Booking with WhatsApp confirmation | **In progress** (plan approved 2026-12-10) | `2026-12-10-phase2-design.md` §Stage 1 | `impulsa360-api/docs/superpowers/plans/2026-12-10-whatsapp-confirmation.md` |
+| 1 | Booking with WhatsApp confirmation | **Built on branch `stage1-whatsapp-confirmation`, not merged; owner setup pending (template, webhook, env vars)** | `2026-12-10-phase2-design.md` §Stage 1 | `impulsa360-api/docs/superpowers/plans/2026-12-10-whatsapp-confirmation.md` |
 | 2 | Visual redesign | Not started: needs its design conversation with mockups | outline in the design | none |
 | 3 | Sales | Not started: needs design | outline | none |
 | 4 | Inventory and commissions | Not started: needs design | outline | none |
@@ -51,5 +51,6 @@ Stage 1: build the plan, subagent-driven, from its first unchecked task (see `sd
 
 ## Unpushed commits (owner decides when to push)
 
-- impulsa360-api: `785f765` SMTP STARTTLS, `9bd19c1` owner invitation email, the stage 1 plan.
+- impulsa360-api: `785f765` SMTP STARTTLS, `9bd19c1` owner invitation email, the stage 1 plan (`c46248f`).
 - impulsa360-web: `cbef039` forgot-password screen.
+- impulsa360-api, branch `stage1-whatsapp-confirmation` (not merged): `cc8f43b` PENDING state and settings, `af02e0c` web bookings wait for confirmation, `9a332c0` book without a code and limits, `2f26674` confirmation request with buttons, `3380cfe` Meta webhook and the client's tap, `227e663` expiry job and owner Confirmar, `2eb959c` message fix, `5d2ce06` setup docs. Owner setup is in `impulsa360-api/docs/running.md` step 12.
