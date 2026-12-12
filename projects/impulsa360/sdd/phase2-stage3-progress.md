@@ -53,3 +53,60 @@ Task 15: dispatched (web base 867a45d, implementer ab639cf9b82609ea4, sonnet)
 Task 15: complete (web 867a45d..d61c241; committed by controller). Full e2e suite green (7 passed, 1 skipped by design). 390px screenshots checked by controller: sale sheet and Ventas look right.
 Ruling: Task 15 (test-only diff) reviewed inside the final whole-branch review instead of a separate task review — the e2e run is its proof — cost if wrong: a weak e2e assertion found later.
 Final review (opus): ready with fixes — 0 Critical, 3 Important (web: failed Cobrar closes sheet + wrong error text; products not prefilled with booking's person; Anular shown on past days), 11 Minor. Full text: impulsa360-api/.superpowers/sdd/2026-12-11-sales/final-review.md. STOPPED here at owner's request (owner back, will review before fixes).
+
+## Stage 3b (plan impulsa360-api/docs/superpowers/plans/2026-12-11-sales-3b.md; workspace impulsa360-api/.superpowers/sdd/2026-12-11-sales-3b)
+Owner answers: dev-playbook/projects/impulsa360/2026-12-11-owner-answers.md. Plan calls accepted as written (Mixto = MIXED + cash_amount split into Efectivo/Transferencia; void of a past day's booking sale keeps booking ATTENDED; edit any time except voided, sale_revision JSON snapshot; client find-or-create by phone; cash close one per day, overwrite + audit).
+3b Task 1: dispatched (api base b2bd62e, web base d61c241, implementer a90ad7e0f24048d1b, sonnet)
+3b Task 1: complete (api b2bd62e..e197600, review clean). Ruling: rolling the API back after MIXED sales exist would break reads — accepted, nothing deployed. Carry: Task 2 metrics must split MIXED via PaymentSplit; Task 6 cash close must use PaymentSplit.cashPart.
+3b Task 2: dispatched (api base e197600, implementer a0a1ed8181f2a0ead, sonnet)
+3b Task 2: complete (api e197600..9d77d64, review clean). Null cash_amount on MIXED impossible: MIXED only exists via new code that validates cash_amount. Parked: filtered halves may differ from unfiltered by 1 peso (floor per query) — by design.
+3b Task 3: dispatched (api base 9d77d64, implementer a22d216da94f142ac, sonnet)
+3b web carry (from Task 3): remove VOID_WINDOW_CLOSED in web salesApi.ts:45, SalesPage.test.tsx:69, messages en/es:522
+3b Task 3: complete (api 9d77d64..ae257d9, review clean). Carry to Task 4: rename voidWindowFollowsTheLocalDayNotUtc to fit (e.g. voidSameLocalDayReopensNotUtc).
+3b Task 4: dispatched (api base ae257d9, implementer a33462ad02a2575c1, opus)
+3b Task 4: complete (api ae257d9..e68a8ad, review clean; metrics read sale/sale_line rows directly, so edits flow through). Parked minors: silent no-op update when 0 rows; snapshot keeps old revisionCount.
+3b Task 5: dispatched (api base e68a8ad, implementer a2c4460089ab7fd92, sonnet)
+3b Task 5 fix round 1: unconditional client.created audit (Important). Ruling: drop the audit — no other findOrCreate path audits; cost if wrong: panel-created clients don't show in Actividad.
+3b Task 5: complete (api e68a8ad..6e1bad7, clean after round 1; fix re-reviewed by controller).
+3b Task 6: dispatched (api base 6e1bad7, implementer ad18060a772130bd8, sonnet)
+3b Task 6 fix round 1: missing cross-tenant read guard + cash_close not in B_ROWS; UTC-date test flaky in Bogotá evenings (Important) + minors → resumed implementer
+3b Task 6: complete (api 6e1bad7..a8a2d39, clean after round 1; fix checked by controller). API tasks 1-6 of 3b done.
+3b Task 7: dispatched (web base d61c241, implementer a6dab6b8de8cbeed4, sonnet)
+3b Task 7: complete (web d61c241..bb1dc5c, review clean). Carry to Task 8: dedicated cancel label for new-client form; maxLength 120 on name.
+3b Task 8: dispatched (web base bb1dc5c, implementer a044dfba2b040b35a, sonnet)
+3b Task 8: complete (web bb1dc5c..fcbbeeb, review clean; defaultStaffId wiring confirmed by controller).
+3b Task 9: dispatched (web base fcbbeeb, implementer a0bc16c6d89845505, sonnet)
+3b Task 9: complete (web fcbbeeb..63b912a, review clean). Carry to Task 10: remove unused page.voidConfirm key; test walk-in edit with client cleared.
+3b Task 10: dispatched (web base 63b912a, implementer a30d2fe3b55df69f0, sonnet)
+3b Task 10 fix round 1: old day's data shown under new date; cash close actionable with wrong expected (Important) → gate day view on data.date === date
+3b Task 10: complete (web 63b912a..467f4d4, clean after round 1; fix checked by controller).
+3b Task 11: dispatched (web base 467f4d4, implementer aecd2382e48cd9ba0, sonnet)
+3b Task 11: complete (web 467f4d4..0cb714c; e2e 11 passed 1 skipped; screenshots checked by controller — reviewed in final review).
+3b final review (opus): ready with one fix — 0 Critical, 1 Important (anonymize leaves client name in sale_revision snapshots, Ley 1581), 6 Minor. Fix dispatched (a0d9007f6523d6a65).
+
+## Stage 4 (plan impulsa360-api/docs/superpowers/plans/2026-12-11-inventory-commissions.md) — written, waiting for the 3b fix to commit; branch stage4-inventory will be cut from stage3-sales after it. Calls accepted as written (running stock + movements, all products start at 0, pre-stage-4 sales don't move stock, commission % in hundredths, payouts per sale with signed adjustments next period, payout undo, metrics unchanged).
+3b: final fix committed (api 0a3f7df, web b3c57f8; checked by controller). Stage 3b DONE. Left minors: legacy null-method sale defaults to Efectivo in edit sheet (#2).
+Stage 4: branches stage4-inventory cut from stage3-sales; workspace C:/Users/allan/Documents/Proyectos/impulsa360-api/.superpowers/sdd/2026-12-11-inventory-commissions; api base 0674d3a, web base b3c57f8
+Stage 4 Task 1: dispatched (implementer a09d32fa1c0fe7d1a, sonnet)
+Stage 4 Task 1: complete (api 0674d3a..28b94f9, review clean).
+Stage 4 Task 2: dispatched (api base 28b94f9, implementer a985cc2fd7974371d, sonnet)
+Stage 4 Task 2: complete (api 28b94f9..29d6b96, review clean; nullable columns confirmed in Task 1 review).
+Stage 4 Task 3: dispatched (api base 29d6b96, implementer ae9f56aaa5a5c19d5, opus)
+Stage 4 Task 3 fix round 1: FK S-lock on product during sale_line insert then X on stock update → concurrent same-product sales deadlock (Important). Ruling: lock product rows FOR UPDATE ascending before writing lines.
+Stage 4 Task 3: complete (api 29d6b96..d0764e5, clean after round 1; scoped re-review approved). Parked: only walk-in/walk-in has a concurrency test; other pairs safe by inspection.
+Stage 4 Task 4: dispatched (api base d0764e5, implementer aee78cc857c4d045b, sonnet)
+Note for stage 4 final review: product.stock/min_stock NOT NULL + SimpleJdbcInsert may break an older API creating products after migration 014 (rollback compatibility). Nothing deployed; decide at final review.
+Stage 4 Task 4 fix round 1: claimed COALESCE/explicit-0 missing; NULL rates would break SQL commission math (Important) → resumed implementer. Ruling: nullable columns accepted for rollback safety.
+Stage 4 Task 4: complete (api d0764e5..144f138, clean after round 1; fix checked by controller). Carry to Task 5: COALESCE commission columns in SQL.
+Stage 4 Task 5: dispatched (api base 144f138, implementer a119ba44bf24fc4f6, opus)
+Stage 4 Task 5: implemented c6f47de. Carries: web must read report.until (not to); payout tables created here (Task 6 fills rates); paid sale recomputed at its payout's rates (Ruling: accepted — keeps "rate changes affect unpaid only").
+Stage 4 Task 5 review: approved. Follow-ups sent (JSON "to" via @JsonProperty, moved-line B-side test, messages).
+Ruling: rate snapshot on payout (design said "avoid snapshotting") — needed so rate changes affect unpaid only and paid adjustments stay at paid rates — owner to confirm on return.
+Ruling: moved paid line → A gets negative adjustment in later report, B's credit appears only in a report covering the sale date (consistent with "unpaid older sales not shown") — owner to confirm.
+Carry to Task 6: insertPayout must fill service_commission_bp/product_commission_bp (NOT NULL). Parked: report loads all live payout items (unbounded history) — fine for now.
+Stage 4 Task 5: complete (api 144f138..673f711, review approved + follow-ups; JSON to restored via web-adapter DTO).
+Stage 4 Task 6: dispatched (api base 673f711, implementer aad71bb4d44f47674, opus)
+Carry to web Task 9: activity labels commission_paid, commission_payout_voided (es/en).
+Stage 4 Task 6 fix round 1: pay (staff X → sale S via FK) vs sale edit (sale X → staff S via FK) deadlock (Important). Ruling: retry pay once on lock failure, second failure → 409 COMMISSION_CHANGED; sale lock order unchanged — cost if wrong: rare extra 409.
+Stage 4 Task 6: complete (api 673f711..b9dded9, fix checked by controller; 738 tests green; pay-vs-edit race test 8/8). Ruling: implementer went beyond the retry — pay takes paid sale rows FOR SHARE NOWAIT (FORCE INDEX PRIMARY) after locking the person, so pay yields to an in-progress edit (retry, then 409) — needed because MySQL often killed the edit instead — accepted; not separately re-reviewed: include in stage 4 final review.
+STOPPED here at owner's request (2026-12-11 ~22:30). Next: stage 4 web Tasks 7-9, e2e Task 10, then stage 4 final review. Speed-ups proposed to owner (cheaper model for web tasks, focused tests during fix rounds) — not yet decided.
