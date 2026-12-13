@@ -36,3 +36,15 @@ Category chips that scroll sideways, a search box and a compact list (name, dura
 ## Visual redesign (stage 2, last)
 
 No dark mode. The owner has no reference apps and handed the direction to Claude.
+
+## Stage 5 answers (2026-12-13)
+
+All final.
+
+1. **Guidance:** a setup checklist on the panel's first screen, above the calendar, gone when every step is done. Steps: (a) business basics: name, address, contact phone, business hours; (b) services and team: at least one active service and one active person, every active person does at least one service and has hours, every active service has at least one person; (c) my site: logo or photo and description; (d) WhatsApp connected. Each step links to the screen that fixes it. "Ocultar" hides it; it is reopened from "Más"; remembered per business.
+2. **Warnings** on the Servicios and Equipo screens for services nobody does and people who do no service, each with a button that opens the existing assign flow. Not chosen: asking "¿Quién lo hace?" while creating.
+3. **Bell** in the panel for: new booking, cancellation, client confirmed (pending to confirmed), not confirmed in time (pending expired), client changed time, low stock (product enters LOW or NEGATIVE). New booking, cancellation and changed time only when the client did it, not the owner or team. The bell is always on.
+4. **WhatsApp alert to the business** for new booking, cancellation, client changed time and not confirmed in time (client-caused only). Sent from the platform number through the existing outbox, counted in message usage, with new Meta templates the owner must submit. Recipient: a new per-business field "Número para avisos", prefilled from the contact phone. The owner can turn each WhatsApp alert kind off.
+5. **Roadmap:** "each business connects its own WhatsApp number (Embedded Signup)" becomes stage 7, after stages 5, 6 and 2.
+
+Plan: `impulsa360-api/docs/superpowers/plans/2026-12-13-owner-guidance-notifications.md`.
